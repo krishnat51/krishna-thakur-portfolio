@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800;900&family=Space+Grotesk:wght@500;700&display=swap');
+
+  :root {
+    --bg-primary: #FAFAF7;
+    --bg-secondary: #FFFFFF;
+    --text-primary: #1A1A1A;
+    --accent-teal: #176B5F;
+    --accent-dark-teal: #0F5148;
+    --accent-light-teal: #EAF4F2;
+    --accent-bright-teal: #218A7B;
+    --border-light: #ECECEC;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Helvetica Neue', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom typography classes */
+  .font-display {
+    font-family: 'Syne', 'Helvetica Neue', sans-serif;
+  }
+
+  .font-mono-acc {
+    font-family: 'Space Grotesk', monospace;
+  }
+
+  /* Custom Selection */
+  ::selection {
+    background-color: #176B5F;
+    color: #FFFFFF;
+  }
+}
+
+/* Editorial Aesthetic Micro Labels */
+.label-micro {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(26, 26, 26, 0.45);
+  display: block;
+}
+
+/* Profile Folder Card Tab Accent */
+.profile-folder {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+  border: 1px solid #ECECEC;
+  padding: 24px;
+}
+
+.profile-folder::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  width: 80px;
+  height: 24px;
+  background: #FFFFFF;
+  border: 1px solid #ECECEC;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  z-index: 1;
+}
+
+/* Primary Editorial Button */
+.btn-primary {
+  background: #176B5F;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 24px -6px rgba(23, 107, 95, 0.35);
+}
+
+.btn-primary:hover {
+  background: #0F5148;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -4px rgba(23, 107, 95, 0.45);
+}
+
+/* Experience Pill Tags */
+.experience-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #F0F0F0;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 4px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  color: #1A1A1A;
+}
+
+/* Stat Blocks */
+.stat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-number {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #1A1A1A;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: rgba(26, 26, 26, 0.5);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.brand-logo {
+  font-weight: 800;
+  font-size: 22px;
+  opacity: 0.2;
+  letter-spacing: -0.02em;
+  transition: opacity 0.2s ease;
+}
+
+.brand-logo:hover {
+  opacity: 0.8;
+  color: #176B5F;
+}
+
+/* Folder Tab & Paper Aesthetic Helper Classes */
+.folder-tab-top {
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+}
+
+.folder-tab-header {
+  position: relative;
+  background: #176B5F;
+  color: white;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 20px;
+}
+
+.folder-border-shadow {
+  box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.02);
+  border: 1px solid #ECECEC;
+}
+
+.folder-card-glow {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folder-card-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(23, 107, 95, 0.12), 0 4px 12px rgba(0, 0, 0, 0.03);
+  border-color: #176B5F;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAF7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5D5CE;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #176B5F;
+}
+
+/* Custom grid patterns */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+}
